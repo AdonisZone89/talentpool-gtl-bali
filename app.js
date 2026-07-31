@@ -228,8 +228,10 @@ function normalizeRow(item, vendor, sourceFile) {
 }
 
 function applyUploadedDataset() {
-  const uploadedRows = Object.values(state.uploadedData).flatMap((entry) => entry.rows);
-  if (!uploadedRows.length) {
+  const uploadedEntries = Object.values(state.uploadedData);
+  const hasUploadedFiles = uploadedEntries.some((entry) => (entry.fileNames?.length || 0) > 0 || entry.fileName);
+  const uploadedRows = uploadedEntries.flatMap((entry) => entry.rows);
+  if (!hasUploadedFiles) {
     applyData(buildDemoRows(), true);
   } else {
     applyData(uploadedRows, false);
