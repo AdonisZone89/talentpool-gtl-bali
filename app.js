@@ -124,13 +124,6 @@ function bindGlobalActions() {
     showToast('Data demo diaktifkan.');
   });
 
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    state.uploadedData = {};
-    applyData(buildDemoRows(), true);
-    updateUploadMeta();
-    showToast('Semua file telah direset.');
-  });
-
   document.getElementById('vendorFilter').addEventListener('change', (event) => {
     state.vendorFilter = event.target.value;
     renderDetailTable();
@@ -154,12 +147,18 @@ async function handleFile(file, zoneVendor) {
       throw new Error('Vendor tidak terdeteksi dari nama file. Gunakan kata terakhir BAS, MyRobin, IPI, EGS, atau UGBM.');
     }
     const rows = await parseExcelFile(file, detectedVendor);
+    const existingData = state.uploadedData[detectedVendor];
+    const existingRows = existingData?.rows || [];
+    const fileNames = existingData?.fileNames || (existingData?.fileName ? [existingData.fileName] : []);
+    const zoneVendors = existingData?.zoneVendors || (existingData?.zoneVendor ? [existingData.zoneVendor] : []);
     state.uploadedData[detectedVendor] = {
       fileName: file.name,
-      rowCount: rows.length,
+      fileNames: [...fileNames, file.name],
+      rowCount: existingRows.length + rows.length,
       uploadedAt: new Date().toISOString(),
-      rows,
+      rows: [...existingRows, ...rows],
       zoneVendor,
+      zoneVendors: [...zoneVendors, zoneVendor],
     };
     if (detectedVendor !== zoneVendor) {
       showToast(`File ${file.name} terdeteksi sebagai ${detectedVendor}, bukan ${zoneVendor}. Data dimasukkan ke vendor ${detectedVendor}.`);
@@ -263,8 +262,9 @@ function updateUploadMeta() {
       meta.innerHTML = '<strong>Belum ada file</strong><span>Menggunakan data demo untuk vendor ini.</span>';
       return;
     }
-    const zoneNote = data.zoneVendor !== vendor.code ? `Diunggah lewat zona ${data.zoneVendor}.` : 'Sesuai dengan vendor terdeteksi.';
-    meta.innerHTML = `<strong>${data.fileName}</strong><span>${formatNumber(data.rowCount)} pelamar • ${zoneNote}</span>`;
+    const fileCount = data.fileNames?.length || 1;
+    const zoneNote = data.zoneVendor !== vendor.code ? `Upload terakhir lewat zona ${data.zoneVendor}.` : 'Sesuai dengan vendor terdeteksi.';
+    meta.innerHTML = `<strong>${fileCount} file terunggah</strong><span>${formatNumber(data.rowCount)} pelamar • ${zoneNote}</span>`;
   });
 }
 
