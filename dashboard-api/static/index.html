@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Churn Reason GTL</title>
+  <meta name="description" content="Dashboard publik untuk memantau data Churn Reason dari Lark Sheet GTL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-section">
+      <div class="hero-copy">
+        <span class="eyebrow">Dashboard Publik • Lark Sync</span>
+        <h1>Dashboard Churn Reason GTL</h1>
+        <p>Visualisasi modern untuk sheet <strong>Churn Reason</strong>. Dashboard ini menampilkan KPI, distribusi alasan churn, detail reason teratas, serta tabel baris yang sudah terisi.</p>
+        <div class="hero-meta">
+          <div class="hero-badge">
+            <span class="badge-label">Bahasa</span>
+            <strong>Indonesia</strong>
+          </div>
+          <div class="hero-badge">
+            <span class="badge-label">Mode</span>
+            <strong>Auto Visual</strong>
+          </div>
+          <div class="hero-badge">
+            <span class="badge-label">Sumber</span>
+            <strong>Lark Sheet</strong>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions-card">
+        <div class="status-stack">
+          <div>
+            <p class="status-label">Status sinkronisasi</p>
+            <h2 id="statusTitle">Memuat data...</h2>
+          </div>
+          <p id="statusDescription" class="status-description">Mengambil snapshot terbaru dari sumber data.</p>
+        </div>
+        <div class="button-row">
+          <button id="refreshButton" class="primary-button">Refresh Data</button>
+          <a class="secondary-button" href="https://bytedance.larkoffice.com/wiki/PlPaw3UUCiOYF2koSd2cCADKnDc?sheet=ofkQKZ" target="_blank" rel="noreferrer">Buka Sheet</a>
+        </div>
+        <div class="meta-grid">
+          <div>
+            <span class="meta-label">Sheet</span>
+            <strong id="sheetNameText">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Fetched</span>
+            <strong id="fetchedAtText">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Cache</span>
+            <strong id="cacheText">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Rows Displayed</span>
+            <strong id="rowsShownText">-</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="warningArea" class="warning-area hidden"></section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Ringkasan</span>
+          <h2>KPI Otomatis</h2>
+        </div>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading split-heading">
+        <div>
+          <span class="section-kicker">Insight</span>
+          <h2>Highlight Utama</h2>
+        </div>
+      </div>
+      <div id="highlightGrid" class="highlight-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Visualisasi</span>
+          <h2>Chart yang Dipilih Otomatis</h2>
+        </div>
+      </div>
+      <div id="chartGrid" class="chart-grid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading split-heading">
+        <div>
+          <span class="section-kicker">Struktur Data</span>
+          <h2>Kolom & Aktivitas</h2>
+        </div>
+      </div>
+      <div class="structure-grid">
+        <article class="panel-card compact-panel">
+          <h3>Kolom Terdeteksi</h3>
+          <div id="columnChips" class="chip-list"></div>
+        </article>
+        <article class="panel-card compact-panel">
+          <h3>Kolom Paling Aktif</h3>
+          <div id="activeColumns" class="metric-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tableSection" class="section-block"></section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

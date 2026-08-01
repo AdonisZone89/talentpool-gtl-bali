@@ -1,0 +1,1126 @@
+{
+  "source": {
+    "sheet_url": "https://bytedance.larkoffice.com/wiki/PlPaw3UUCiOYF2koSd2cCADKnDc?sheet=ofkQKZ",
+    "sheet_id": "ofkQKZ",
+    "sheet_name": "Churn Reason"
+  },
+  "fetched_at": 1785552560,
+  "metadata": {
+    "headers": [
+      "NO",
+      "ID",
+      "Name",
+      "Facility Code",
+      "Facility Name",
+      "Mapping Area",
+      "Province",
+      "Job Role",
+      "Employment Status",
+      "Join Date",
+      "Join Month",
+      "Off Date",
+      "Off Month",
+      "Outsource Vendor",
+      "Reason",
+      "Detail Reason",
+      "Column_17",
+      "Column_18",
+      "Column_19",
+      "Column_20",
+      "Column_21",
+      "Column_22",
+      "Column_23",
+      "Column_24",
+      "Column_25",
+      "Column_26",
+      "Column_27",
+      "Column_28",
+      "Column_29",
+      "Column_30",
+      "Column_31",
+      "Column_32"
+    ],
+    "non_empty_columns": [
+      {
+        "name": "NO",
+        "value": 370
+      },
+      {
+        "name": "Reason",
+        "value": 180
+      },
+      {
+        "name": "Detail Reason",
+        "value": 32
+      },
+      {
+        "name": "ID",
+        "value": 1
+      },
+      {
+        "name": "Column_19",
+        "value": 1
+      }
+    ],
+    "detected_structure": "Sparse categorical sheet with numbered rows, reason labels, and optional detail reasons."
+  },
+  "kpis": [
+    {
+      "label": "Total Baris Bernomor",
+      "value": 370,
+      "description": "Jumlah item bernomor yang terlihat pada sheet."
+    },
+    {
+      "label": "Baris Dengan Reason",
+      "value": 180,
+      "description": "Baris yang kolom alasannya terisi."
+    },
+    {
+      "label": "Reason Unik",
+      "value": 7,
+      "description": "Banyaknya kategori alasan churn yang terdeteksi."
+    },
+    {
+      "label": "Detail Reason Terisi",
+      "value": 32,
+      "description": "Baris yang memiliki detail reason tambahan."
+    },
+    {
+      "label": "Coverage Reason",
+      "value": 48.6,
+      "description": "Persentase baris bernomor yang sudah memiliki reason.",
+      "suffix": "%"
+    },
+    {
+      "label": "Alasan Dominan",
+      "value": "Waiting Confirmation",
+      "description": "Kategori reason dengan frekuensi tertinggi."
+    }
+  ],
+  "highlights": [
+    {
+      "title": "Alasan terbesar",
+      "value": "Waiting Confirmation",
+      "support": 83
+    },
+    {
+      "title": "Detail reason unik",
+      "value": 14,
+      "support": "kategori"
+    },
+    {
+      "title": "Kolom paling aktif",
+      "value": "NO",
+      "support": 370
+    }
+  ],
+  "charts": [
+    {
+      "id": "reason-bar",
+      "title": "Distribusi Alasan Churn",
+      "subtitle": "Kategori alasan paling sering muncul pada sheet sumber.",
+      "chart_type": "bar",
+      "dimension": "Alasan",
+      "metric": "Jumlah",
+      "items": [
+        {
+          "name": "Waiting Confirmation",
+          "value": 83,
+          "share": 46.1
+        },
+        {
+          "name": "Fraud",
+          "value": 63,
+          "share": 35.0
+        },
+        {
+          "name": "Found Another Job",
+          "value": 15,
+          "share": 8.3
+        },
+        {
+          "name": "Personal Reasons",
+          "value": 9,
+          "share": 5.0
+        },
+        {
+          "name": "Compensation not Sufficient",
+          "value": 6,
+          "share": 3.3
+        },
+        {
+          "name": "On Checking",
+          "value": 2,
+          "share": 1.1
+        },
+        {
+          "name": "Difficult Delivery Area",
+          "value": 2,
+          "share": 1.1
+        }
+      ]
+    },
+    {
+      "id": "reason-donut",
+      "title": "Komposisi Alasan Churn",
+      "subtitle": "Proporsi tiap alasan terhadap seluruh entri yang terisi.",
+      "chart_type": "donut",
+      "dimension": "Alasan",
+      "metric": "Jumlah",
+      "items": [
+        {
+          "name": "Waiting Confirmation",
+          "value": 83,
+          "share": 46.1
+        },
+        {
+          "name": "Fraud",
+          "value": 63,
+          "share": 35.0
+        },
+        {
+          "name": "Found Another Job",
+          "value": 15,
+          "share": 8.3
+        },
+        {
+          "name": "Personal Reasons",
+          "value": 9,
+          "share": 5.0
+        },
+        {
+          "name": "Compensation not Sufficient",
+          "value": 6,
+          "share": 3.3
+        },
+        {
+          "name": "On Checking",
+          "value": 2,
+          "share": 1.1
+        }
+      ]
+    },
+    {
+      "id": "detail-bar",
+      "title": "Detail Reason Teratas",
+      "subtitle": "Granularitas alasan yang sudah diisi oleh tim operasional.",
+      "chart_type": "horizontal-bar",
+      "dimension": "Detail reason",
+      "metric": "Jumlah",
+      "items": [
+        {
+          "name": "MENDAPATKAN PEKERJAAN BARU",
+          "value": 7,
+          "share": 21.9
+        },
+        {
+          "name": "MENDAPAT PEKERJAAN BARU",
+          "value": 6,
+          "share": 18.8
+        },
+        {
+          "name": "FRAUD COD",
+          "value": 4,
+          "share": 12.5
+        },
+        {
+          "name": "PENDAPATAN TIDAK SESUAI",
+          "value": 4,
+          "share": 12.5
+        },
+        {
+          "name": "BALIK KE OJOL",
+          "value": 2,
+          "share": 6.2
+        },
+        {
+          "name": "MASALAH KESEHATAN",
+          "value": 1,
+          "share": 3.1
+        },
+        {
+          "name": "DAPAT PAKETNYAA SEDIKIT",
+          "value": 1,
+          "share": 3.1
+        },
+        {
+          "name": "INGINNYA MASUK SORE",
+          "value": 1,
+          "share": 3.1
+        },
+        {
+          "name": "MASALAH KENDARAAN",
+          "value": 1,
+          "share": 3.1
+        },
+        {
+          "name": "TIDAK MAU PINDAH SUB DISTRICT",
+          "value": 1,
+          "share": 3.1
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "reason-summary",
+      "title": "Ringkasan Reason",
+      "columns": [
+        "Reason",
+        "Jumlah",
+        "Share"
+      ],
+      "rows": [
+        {
+          "Reason": "Waiting Confirmation",
+          "Jumlah": 83,
+          "Share": "46.1%"
+        },
+        {
+          "Reason": "Fraud",
+          "Jumlah": 63,
+          "Share": "35.0%"
+        },
+        {
+          "Reason": "Found Another Job",
+          "Jumlah": 15,
+          "Share": "8.3%"
+        },
+        {
+          "Reason": "Personal Reasons",
+          "Jumlah": 9,
+          "Share": "5.0%"
+        },
+        {
+          "Reason": "Compensation not Sufficient",
+          "Jumlah": 6,
+          "Share": "3.3%"
+        },
+        {
+          "Reason": "On Checking",
+          "Jumlah": 2,
+          "Share": "1.1%"
+        },
+        {
+          "Reason": "Difficult Delivery Area",
+          "Jumlah": 2,
+          "Share": "1.1%"
+        }
+      ]
+    },
+    {
+      "id": "detail-summary",
+      "title": "Ringkasan Detail Reason",
+      "columns": [
+        "Detail Reason",
+        "Jumlah",
+        "Share"
+      ],
+      "rows": [
+        {
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Jumlah": 7,
+          "Share": "21.9%"
+        },
+        {
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Jumlah": 6,
+          "Share": "18.8%"
+        },
+        {
+          "Detail Reason": "FRAUD COD",
+          "Jumlah": 4,
+          "Share": "12.5%"
+        },
+        {
+          "Detail Reason": "PENDAPATAN TIDAK SESUAI",
+          "Jumlah": 4,
+          "Share": "12.5%"
+        },
+        {
+          "Detail Reason": "BALIK KE OJOL",
+          "Jumlah": 2,
+          "Share": "6.2%"
+        },
+        {
+          "Detail Reason": "MASALAH KESEHATAN",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "DAPAT PAKETNYAA SEDIKIT",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "INGINNYA MASUK SORE",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "MASALAH KENDARAAN",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "TIDAK MAU PINDAH SUB DISTRICT",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "KENDARAAN TIDAK SUPPORT",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "TIDAK SETOR COD",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "AREA TIDAK COCOK",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        },
+        {
+          "Detail Reason": "BELUM SETOR COD",
+          "Jumlah": 1,
+          "Share": "3.1%"
+        }
+      ]
+    },
+    {
+      "id": "raw-rows",
+      "title": "Daftar Baris Dengan Isian Reason",
+      "columns": [
+        "No",
+        "Reason",
+        "Detail Reason",
+        "Row Sheet"
+      ],
+      "rows": [
+        {
+          "No": "11",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 13
+        },
+        {
+          "No": "12",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "-",
+          "Row Sheet": 14
+        },
+        {
+          "No": "14",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 16
+        },
+        {
+          "No": "18",
+          "Reason": "On Checking",
+          "Detail Reason": "-",
+          "Row Sheet": 20
+        },
+        {
+          "No": "27",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 29
+        },
+        {
+          "No": "30",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 32
+        },
+        {
+          "No": "39",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "MASALAH KESEHATAN",
+          "Row Sheet": 41
+        },
+        {
+          "No": "40",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 42
+        },
+        {
+          "No": "49",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 51
+        },
+        {
+          "No": "50",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 52
+        },
+        {
+          "No": "73",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 75
+        },
+        {
+          "No": "74",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 76
+        },
+        {
+          "No": "84",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 86
+        },
+        {
+          "No": "85",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 87
+        },
+        {
+          "No": "90",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 92
+        },
+        {
+          "No": "117",
+          "Reason": "Fraud",
+          "Detail Reason": "FRAUD COD",
+          "Row Sheet": 119
+        },
+        {
+          "No": "118",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 120
+        },
+        {
+          "No": "123",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 125
+        },
+        {
+          "No": "124",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 126
+        },
+        {
+          "No": "128",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 130
+        },
+        {
+          "No": "129",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 131
+        },
+        {
+          "No": "138",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 140
+        },
+        {
+          "No": "140",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 142
+        },
+        {
+          "No": "142",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 144
+        },
+        {
+          "No": "149",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 151
+        },
+        {
+          "No": "150",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 152
+        },
+        {
+          "No": "151",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 153
+        },
+        {
+          "No": "152",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 154
+        },
+        {
+          "No": "153",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 155
+        },
+        {
+          "No": "155",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 157
+        },
+        {
+          "No": "156",
+          "Reason": "Compensation not Sufficient",
+          "Detail Reason": "DAPAT PAKETNYAA SEDIKIT",
+          "Row Sheet": 158
+        },
+        {
+          "No": "157",
+          "Reason": "Found Another Job",
+          "Detail Reason": "-",
+          "Row Sheet": 159
+        },
+        {
+          "No": "158",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 160
+        },
+        {
+          "No": "161",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 163
+        },
+        {
+          "No": "163",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 165
+        },
+        {
+          "No": "169",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 171
+        },
+        {
+          "No": "171",
+          "Reason": "On Checking",
+          "Detail Reason": "-",
+          "Row Sheet": 173
+        },
+        {
+          "No": "173",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 175
+        },
+        {
+          "No": "174",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 176
+        },
+        {
+          "No": "176",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 178
+        },
+        {
+          "No": "186",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 188
+        },
+        {
+          "No": "188",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 190
+        },
+        {
+          "No": "190",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 192
+        },
+        {
+          "No": "192",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 194
+        },
+        {
+          "No": "194",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 196
+        },
+        {
+          "No": "196",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 198
+        },
+        {
+          "No": "197",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 199
+        },
+        {
+          "No": "199",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 201
+        },
+        {
+          "No": "206",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 208
+        },
+        {
+          "No": "207",
+          "Reason": "Compensation not Sufficient",
+          "Detail Reason": "PENDAPATAN TIDAK SESUAI",
+          "Row Sheet": 209
+        },
+        {
+          "No": "208",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 210
+        },
+        {
+          "No": "209",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 211
+        },
+        {
+          "No": "216",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 218
+        },
+        {
+          "No": "217",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 219
+        },
+        {
+          "No": "218",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 220
+        },
+        {
+          "No": "219",
+          "Reason": "Fraud",
+          "Detail Reason": "FRAUD COD",
+          "Row Sheet": 221
+        },
+        {
+          "No": "220",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "-",
+          "Row Sheet": 222
+        },
+        {
+          "No": "221",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 223
+        },
+        {
+          "No": "222",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 224
+        },
+        {
+          "No": "223",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 225
+        },
+        {
+          "No": "224",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 226
+        },
+        {
+          "No": "225",
+          "Reason": "Compensation not Sufficient",
+          "Detail Reason": "BALIK KE OJOL",
+          "Row Sheet": 227
+        },
+        {
+          "No": "226",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 228
+        },
+        {
+          "No": "227",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 229
+        },
+        {
+          "No": "228",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 230
+        },
+        {
+          "No": "229",
+          "Reason": "Compensation not Sufficient",
+          "Detail Reason": "PENDAPATAN TIDAK SESUAI",
+          "Row Sheet": 231
+        },
+        {
+          "No": "230",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 232
+        },
+        {
+          "No": "231",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 233
+        },
+        {
+          "No": "232",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 234
+        },
+        {
+          "No": "234",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 236
+        },
+        {
+          "No": "235",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 237
+        },
+        {
+          "No": "236",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 238
+        },
+        {
+          "No": "237",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 239
+        },
+        {
+          "No": "238",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 240
+        },
+        {
+          "No": "239",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 241
+        },
+        {
+          "No": "240",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 242
+        },
+        {
+          "No": "243",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 245
+        },
+        {
+          "No": "244",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 246
+        },
+        {
+          "No": "245",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 247
+        },
+        {
+          "No": "246",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 248
+        },
+        {
+          "No": "247",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 249
+        },
+        {
+          "No": "249",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 251
+        },
+        {
+          "No": "250",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 252
+        },
+        {
+          "No": "252",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 254
+        },
+        {
+          "No": "254",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 256
+        },
+        {
+          "No": "256",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 258
+        },
+        {
+          "No": "257",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 259
+        },
+        {
+          "No": "258",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "INGINNYA MASUK SORE",
+          "Row Sheet": 260
+        },
+        {
+          "No": "259",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 261
+        },
+        {
+          "No": "260",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPAT PEKERJAAN BARU",
+          "Row Sheet": 262
+        },
+        {
+          "No": "261",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 263
+        },
+        {
+          "No": "262",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "MASALAH KENDARAAN",
+          "Row Sheet": 264
+        },
+        {
+          "No": "263",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 265
+        },
+        {
+          "No": "264",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 266
+        },
+        {
+          "No": "265",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 267
+        },
+        {
+          "No": "266",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 268
+        },
+        {
+          "No": "267",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 269
+        },
+        {
+          "No": "268",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 270
+        },
+        {
+          "No": "269",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 271
+        },
+        {
+          "No": "270",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 272
+        },
+        {
+          "No": "271",
+          "Reason": "Difficult Delivery Area",
+          "Detail Reason": "TIDAK MAU PINDAH SUB DISTRICT",
+          "Row Sheet": 273
+        },
+        {
+          "No": "273",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 275
+        },
+        {
+          "No": "274",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 276
+        },
+        {
+          "No": "275",
+          "Reason": "Found Another Job",
+          "Detail Reason": "MENDAPATKAN PEKERJAAN BARU",
+          "Row Sheet": 277
+        },
+        {
+          "No": "276",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 278
+        },
+        {
+          "No": "277",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 279
+        },
+        {
+          "No": "278",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 280
+        },
+        {
+          "No": "279",
+          "Reason": "Fraud",
+          "Detail Reason": "-",
+          "Row Sheet": 281
+        },
+        {
+          "No": "280",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 282
+        },
+        {
+          "No": "281",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 283
+        },
+        {
+          "No": "282",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 284
+        },
+        {
+          "No": "283",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "-",
+          "Row Sheet": 285
+        },
+        {
+          "No": "285",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 287
+        },
+        {
+          "No": "286",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 288
+        },
+        {
+          "No": "287",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 289
+        },
+        {
+          "No": "288",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "-",
+          "Row Sheet": 290
+        },
+        {
+          "No": "289",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "-",
+          "Row Sheet": 291
+        },
+        {
+          "No": "290",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 292
+        },
+        {
+          "No": "291",
+          "Reason": "Personal Reasons",
+          "Detail Reason": "KENDARAAN TIDAK SUPPORT",
+          "Row Sheet": 293
+        },
+        {
+          "No": "292",
+          "Reason": "Waiting Confirmation",
+          "Detail Reason": "-",
+          "Row Sheet": 294
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

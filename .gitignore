@@ -1,0 +1,4 @@
+dashboard-api/venv/
+dashboard-api/__pycache__/
+dashboard-api/.env
+*.pyc
