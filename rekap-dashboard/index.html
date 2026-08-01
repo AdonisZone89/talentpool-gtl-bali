@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekap Dashboard Churn Reason</title>
+  <meta name="description" content="Dashboard statis GTL untuk memantau ringkasan alasan churn dari Lark Sheet Churn Reason." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="hero-kicker">Dashboard Statis • GTL Bali</span>
+        <h1>Rekap Churn Reason</h1>
+        <p>
+          Dashboard publik tanpa backend dan tanpa refresh runtime. Seluruh data sudah dibake dari Lark Sheet
+          <strong>Churn Reason</strong> ke HTML statis agar ringan, rapi, dan mudah dibuka dari mobile.
+        </p>
+        <div class="hero-tags">
+          <span class="tag">Bahasa Indonesia</span>
+          <span class="tag">Static build</span>
+          <span class="tag">Mobile friendly</span>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-head">
+          <span class="panel-label">Snapshot data</span>
+          <strong id="snapshotTime">-</strong>
+        </div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <span>Sumber</span>
+            <strong id="sheetName">-</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Total item</span>
+            <strong id="heroTotal">-</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Coverage</span>
+            <strong id="heroCoverage">-</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Top reason</span>
+            <strong id="heroTopReason">-</strong>
+          </div>
+        </div>
+        <div class="hero-links">
+          <a class="primary-link" id="sheetLink" target="_blank" rel="noreferrer">Buka Sheet</a>
+          <a class="secondary-link" href="#detailTable">Lihat Detail</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <span class="section-kicker">Ringkasan utama</span>
+          <h2>KPI Dashboard</h2>
+        </div>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+    </section>
+
+    <section class="section-block split-layout">
+      <article class="glass-card spotlight-card">
+        <div class="section-title compact">
+          <div>
+            <span class="section-kicker">Highlight</span>
+            <h2>Apa yang paling menonjol?</h2>
+          </div>
+        </div>
+        <div id="insightGrid" class="insight-grid"></div>
+      </article>
+      <article class="glass-card progress-card">
+        <div class="section-title compact">
+          <div>
+            <span class="section-kicker">Kelengkapan</span>
+            <h2>Status pengisian reason</h2>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div id="coverageGauge" class="gauge-canvas"></div>
+          <div class="progress-copy">
+            <div class="progress-metric">
+              <span>Sudah terisi</span>
+              <strong id="filledCount">-</strong>
+            </div>
+            <div class="progress-metric muted">
+              <span>Belum terisi</span>
+              <strong id="emptyCount">-</strong>
+            </div>
+            <p id="structureText" class="support-text"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <div>
+          <span class="section-kicker">Visual utama</span>
+          <h2>Distribusi reason & detail</h2>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <article class="glass-card chart-card wide">
+          <div class="chart-head">
+            <div>
+              <h3>Distribusi alasan churn</h3>
+              <p>Perbandingan jumlah per kategori reason utama.</p>
+            </div>
+          </div>
+          <div id="reasonBar" class="chart-canvas"></div>
+        </article>
+        <article class="glass-card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Komposisi reason</h3>
+              <p>Share reason dari seluruh baris yang sudah terisi.</p>
+            </div>
+          </div>
+          <div id="reasonDonut" class="chart-canvas"></div>
+        </article>
+        <article class="glass-card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>Top detail reason</h3>
+              <p>Detail reason paling sering muncul pada data yang sudah diisi.</p>
+            </div>
+          </div>
+          <div id="detailBar" class="chart-canvas"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block split-layout">
+      <article class="glass-card taxonomy-card">
+        <div class="section-title compact">
+          <div>
+            <span class="section-kicker">Mapping reason</span>
+            <h2>Ringkasan kategori</h2>
+          </div>
+        </div>
+        <div id="reasonMatrix" class="reason-matrix"></div>
+      </article>
+      <article class="glass-card metadata-card">
+        <div class="section-title compact">
+          <div>
+            <span class="section-kicker">Struktur sheet</span>
+            <h2>Kolom yang terdeteksi</h2>
+          </div>
+        </div>
+        <div id="columnList" class="column-list"></div>
+        <div class="active-column-panel">
+          <h3>Kolom paling aktif</h3>
+          <div id="activeColumns" class="active-columns"></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="detailTable" class="section-block">
+      <div class="section-title detail-header">
+        <div>
+          <span class="section-kicker">Data baris</span>
+          <h2>Preview item yang sudah punya reason</h2>
+        </div>
+        <div class="table-toolbar">
+          <div id="reasonFilters" class="reason-filters"></div>
+          <input id="searchInput" class="search-input" type="search" placeholder="Cari reason / detail reason" />
+        </div>
+      </div>
+      <article class="glass-card table-card">
+        <div class="table-meta">
+          <span id="tableCount">-</span>
+          <span>Baris preview statis dari snapshot terbaru.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Reason</th>
+                <th>Detail Reason</th>
+                <th>Baris Sheet</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="dashboard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
