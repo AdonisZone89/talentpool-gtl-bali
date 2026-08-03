@@ -10,7 +10,7 @@ window.DASHBOARD_DATA = {
         "sheet_id": "ofkQKZ",
         "sheet_name": "Churn Reason"
       },
-      "fetchedAt": 1785598675,
+      "fetchedAt": 1785732239,
       "heroStats": [
         {
           "label": "Sumber",
@@ -830,7 +830,7 @@ window.DASHBOARD_DATA = {
         "sheet_id": "WUbOhU",
         "sheet_name": "Ops Data"
       },
-      "fetchedAt": 1785598482,
+      "fetchedAt": 1785732231,
       "heroStats": [
         {
           "label": "Sumber",
