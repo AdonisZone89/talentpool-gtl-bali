@@ -107,6 +107,31 @@ function renderUploadZones() {
   VENDORS.forEach((vendor) => {
     const zone = container.querySelector(`[data-vendor="${vendor.code}"]`);
     const input = container.querySelector(`[data-input-vendor="${vendor.code}"]`);
+    const trigger = zone?.querySelector('.upload-trigger');
+    if (!zone || !input || !trigger || zone.dataset.bound === 'true') return;
+
+    zone.dataset.bound = 'true';
+    zone.tabIndex = 0;
+    zone.setAttribute('role', 'button');
+    zone.setAttribute('aria-label', `Upload file for vendor ${vendor.code}`);
+
+    const openPicker = () => input.click();
+
+    zone.addEventListener('click', (event) => {
+      if (event.target === input) return;
+      openPicker();
+    });
+    zone.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPicker();
+      }
+    });
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      openPicker();
+    });
     zone.addEventListener('dragover', (event) => {
       event.preventDefault();
       zone.classList.add('is-dragging');
