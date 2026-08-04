@@ -72,9 +72,8 @@ function buildDemoRows() {
   }));
 }
 
-function renderUploadZones() {
-  const container = document.getElementById('uploadZones');
-  container.innerHTML = VENDORS.map((vendor) => `
+function getUploadZonesMarkup() {
+  return VENDORS.map((vendor) => `
     <div class="upload-zone" data-vendor="${vendor.code}">
       <div class="zone-meta">
         <div class="upload-zone-header">
@@ -96,6 +95,14 @@ function renderUploadZones() {
       </div>
     </div>
   `).join('');
+}
+
+function renderUploadZones() {
+  const container = document.getElementById('uploadZones');
+  if (!container) return;
+  if (!container.querySelector('[data-input-vendor]')) {
+    container.innerHTML = getUploadZonesMarkup();
+  }
 
   VENDORS.forEach((vendor) => {
     const zone = container.querySelector(`[data-vendor="${vendor.code}"]`);
