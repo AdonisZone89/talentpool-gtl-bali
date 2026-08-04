@@ -1,46 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talent Pool GTL Bali</title>
-  <meta name="description" content="Talent Pool GTL Bali dashboard landing page." />
-  <meta http-equiv="refresh" content="0; url=./rekap-dashboard/" />
-  <style>
-    :root {
-      color-scheme: light dark;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0f172a;
-      color: #e2e8f0;
-    }
-    main {
-      width: min(560px, calc(100vw - 32px));
-      padding: 32px;
-      border-radius: 20px;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
-      text-align: center;
-    }
-    a {
-      color: #38bdf8;
-    }
-  </style>
-  <script>
-    window.location.replace('./rekap-dashboard/');
-  </script>
+  <title>Dashboard Talent Pool GTL - Fulfillment Area Bali</title>
+  <meta name="description" content="Dashboard publik Talent Pool GTL - Fulfillment Area Bali" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-  <main>
-    <h1>Talent Pool GTL Bali</h1>
-    <p>Redirecting to the dashboard…</p>
-    <p>If the redirect does not happen automatically, open <a href="./rekap-dashboard/">the dashboard</a>.</p>
+<body class="min-h-screen">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <main class="relative z-10 mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section class="hero-card rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-cyan-100">Dashboard Publik</span>
+          <div>
+            <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">Talent Pool GTL Fulfillment Area Bali</h1>
+            <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">Unggah file Excel vendor untuk melihat total pelamar, distribusi lokasi hub, sebaran domisili, dan detail kandidat. Dashboard ini berjalan sepenuhnya di browser tanpa backend.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:min-w-[380px]">
+          <div class="stat-chip">
+            <span class="stat-chip-label">Mode Data</span>
+            <strong id="dataModeChip">Demo</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Total Pelamar</span>
+            <strong id="heroTotalApplicants">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Total Vendor</span>
+            <strong>5</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-chip-label">Sheet Wajib</span>
+            <strong>List Talent Pool</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 rounded-3xl border border-white/12 bg-slate-950/55 p-5 shadow-2xl shadow-slate-950/30 backdrop-blur">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-white">Zona Upload Vendor</h2>
+          <p class="mt-1 text-sm text-slate-300">Tarik file .xlsx ke zona masing-masing atau klik untuk memilih file. Nama file wajib mengikuti pola <code>Draft Talentpool GTL {VendorName}.xlsx</code>.</p>
+        </div>
+        <div class="rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-50">
+          Format nama file: <span class="font-semibold">Draft Talentpool GTL BAS.xlsx</span>, <span class="font-semibold">Draft Talentpool GTL MyRobin.xlsx</span>, dst.
+        </div>
+      </div>
+      <div id="uploadZones" class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5"></div>
+      <div class="mt-4 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-sm font-medium text-white">Status dataset</p>
+          <p id="statusText" class="mt-1 text-sm text-slate-300">Belum ada file diunggah. Dashboard menggunakan data demo.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="useDemoBtn" class="action-btn action-btn-secondary">Gunakan Data Demo</button>
+        </div>
+      </div>
+      <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <section class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5" id="summaryCards"></section>
+
+    <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Perbandingan Total Pelamar per Vendor</h3>
+            <p class="panel-subtitle">Melihat kontribusi masing-masing vendor secara cepat.</p>
+          </div>
+        </div>
+        <div id="vendorChart" class="chart-box"></div>
+      </article>
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Distribusi Lokasi Hub Yang Dilamar</h3>
+            <p class="panel-subtitle">Top hub tujuan berdasarkan data aktif.</p>
+          </div>
+        </div>
+        <div id="hubChart" class="chart-box"></div>
+      </article>
+    </section>
+
+    <section class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.2fr,0.8fr]">
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Distribusi Kota/Kabupaten</h3>
+            <p class="panel-subtitle">Top domisili pelamar yang paling banyak muncul.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Kota/Kabupaten</th>
+                <th>Jumlah Pelamar</th>
+                <th>%</th>
+              </tr>
+            </thead>
+            <tbody id="cityTableBody"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Ringkasan Data Aktif</h3>
+            <p class="panel-subtitle">Statistik cepat dari seluruh file yang sedang digunakan.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
+          <div class="mini-stat"><span>Total Pelamar</span><strong id="quickTotal">0</strong></div>
+          <div class="mini-stat"><span>Vendor Aktif</span><strong id="quickVendors">0</strong></div>
+          <div class="mini-stat"><span>Total Hub Dilamar</span><strong id="quickHubs">0</strong></div>
+          <div class="mini-stat"><span>Total Kota/Kabupaten</span><strong id="quickCities">0</strong></div>
+          <div class="mini-stat"><span>Provinsi Unik</span><strong id="quickProvinces">0</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="mt-6 panel-card">
+      <div class="panel-head gap-4">
+        <div>
+          <h3 class="panel-title">Filter Vendor & Detail Pelamar</h3>
+          <p class="panel-subtitle">Gunakan dropdown untuk fokus pada satu vendor tertentu atau lihat semua data.</p>
+        </div>
+        <div class="filter-box">
+          <label for="vendorFilter" class="text-sm font-medium text-slate-300">Vendor</label>
+          <select id="vendorFilter" class="filter-select"></select>
+        </div>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vendor</th>
+              <th>Nama Lengkap</th>
+              <th>Email Address</th>
+              <th>Lokasi Hub Yang Dilamar</th>
+              <th>Provinsi</th>
+              <th>Kota/Kabupaten (Domisili)</th>
+              <th>Kecamatan (Domisili)</th>
+              <th>Kelurahan (Domisili)</th>
+              <th>Alamat Lengkap (Domisili)</th>
+            </tr>
+          </thead>
+          <tbody id="detailTableBody"></tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex flex-col gap-2 text-sm text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+        <p id="detailCountText">Menampilkan 0 pelamar</p>
+        <p class="text-slate-400">Tip: data diproses lokal di browser, tidak dikirim ke server.</p>
+      </div>
+    </section>
   </main>
+
+  <script src="./app.js"></script>
 </body>
 </html>
